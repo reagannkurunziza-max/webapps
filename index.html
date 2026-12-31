@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10231e">
+  <meta name="theme-color" content="#101b32">
   <title>AirRoute | Delivery Operations</title>
   <link rel="stylesheet" href="styles.css">
   <script src="map.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <aside class="sidebar">
     <a class="brand" href="#overview" aria-label="AirRoute overview"><span class="brand-icon" data-icon="route"></span>AirRoute</a>
     <div class="workspace"><span class="workspace-icon" data-icon="layers"></span><span><strong>Rwanda Operations</strong><small>Kigali region</small></span></div>
@@ -22,21 +23,33 @@
     </nav>
     <div class="sidebar-footer"><span class="demo-dot"></span><span><strong>Simulation workspace</strong><small>Fictional operations data</small></span></div>
   </aside>
-  <main>
+  <main id="main-content" tabindex="-1">
     <header class="topbar">
       <div class="breadcrumb"><span>Operations</span><span data-icon="chevron"></span><strong id="breadcrumb">Overview</strong></div>
       <button class="primary" id="new-delivery" type="button"><span data-icon="plus"></span>New delivery</button>
     </header>
     <div class="content">
       <section class="view" id="overview">
-        <div class="page-heading"><div><p class="eyebrow">KIGALI REGION</p><h1>Operations overview</h1><p>Monitor deliveries, aircraft, and facilities from one workspace.</p></div><span class="mode"><span></span>Simulation mode</span></div>
+        <div class="page-heading overview-hero">
+          <div class="hero-copy">
+            <span class="mode"><span></span>Simulation mode</span>
+            <h1>Operations overview</h1>
+            <p>Monitor deliveries, aircraft, and facilities across the Kigali region.</p>
+          </div>
+          <div class="hero-graphic" aria-hidden="true">
+            <span class="hero-ring"></span>
+            <span class="hero-orbit"></span>
+            <span class="hero-waypoint"></span>
+            <span class="hero-aircraft" data-icon="plane"></span>
+          </div>
+        </div>
         <div id="metrics" class="metrics"></div>
         <div class="operations-grid">
           <section class="panel map-panel" aria-labelledby="map-heading">
             <div class="panel-header"><div><h2 id="map-heading">Flight map</h2><p>Regional routes and delivery points</p></div><span class="map-tag"><span data-icon="layers"></span>Kigali region</span></div>
             <div class="map-body">
               <canvas id="route-map" role="img" aria-label="Schematic of simulated delivery routes between hubs and health facilities"></canvas>
-              <div class="map-controls" aria-label="Map zoom">
+              <div class="map-controls" role="group" aria-label="Map zoom">
                 <button id="zoom-in" aria-label="Zoom in" type="button" data-icon="plus"></button>
                 <button id="zoom-out" aria-label="Zoom out" type="button" data-icon="minus"></button>
               </div>
@@ -90,6 +103,6 @@
     <div id="detail-content"></div>
     <div class="dialog-actions" id="detail-actions"></div>
   </dialog>
-  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="toast" class="toast" role="status" aria-atomic="true"></div>
 </body>
 </html>

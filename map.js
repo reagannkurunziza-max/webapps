@@ -6,7 +6,10 @@ const routeMap = (() => {
   const context = canvas.getContext("2d");
   let locations = [];
   let deliveries = [];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let zoom = 1;
+  let zoomTarget = 1;
+  let zoomFrame = 0;
 
   const terrain = [
     [[0, 0], [192, 0], [162, 70], [190, 131], [91, 184], [0, 188]],
@@ -59,13 +62,14 @@ const routeMap = (() => {
     context.moveTo(hub.x, hub.y);
     context.quadraticCurveTo(middle, bend, destination.x, destination.y);
     context.lineWidth = 2.5;
-    context.strokeStyle = "#178359";
+    context.strokeStyle = "#285bcf";
     context.setLineDash([7, 5]);
     context.stroke();
     context.setLineDash([]);
     const x = (hub.x + 2 * middle + destination.x) / 4;
     const y = (hub.y + 2 * bend + destination.y) / 4;
-    circle(x, y, 5, "#178359", "#fff", 2);
+    circle(x, y, 9, "#285bcf22", "#285bcf33");
+    circle(x, y, 5, "#285bcf", "#fff", 2);
   }
 
   function draw() {
@@ -73,50 +77,57 @@ const routeMap = (() => {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     const density = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
+    const pixelWidth = Math.round(width * density);
+    const pixelHeight = Math.round(height * density);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     context.setTransform(density, 0, 0, density, 0, 0);
-    context.fillStyle = "#e9efe5";
+    context.fillStyle = "#e8f0fa";
     context.fillRect(0, 0, width, height);
     context.save();
-    const scale = Math.min(width / 700, height / 360) * zoom;
+    const scale = Math.min(width / 630, height / 360) * zoom;
     context.translate((width - 700 * scale) / 2, (height - 360 * scale) / 2);
     context.scale(scale, scale);
 
-    terrain.forEach((area, index) => line(area, "#d6e4d3", 1, index % 2 ? "#deebd9" : "#d9e7d6"));
+    terrain.forEach((area, index) => line(area, "#d1dfec", 1, index % 2 ? "#dfeae7" : "#dde8e6"));
     for (let ridge = 0; ridge < 21; ridge++) {
       const points = Array.from({ length: 36 }, (_, index) => {
         const x = index * 22 - 35;
         const y = ridge * 19 - 15 + Math.sin(index * .36 + ridge * .42) * 15 + Math.cos(index * .22) * 11;
         return [x, y];
       });
-      line(points, "#d0dfcf", .65);
+      line(points, "#ccdae9", .65);
     }
-    line([[-30, 120], [34, 105], [64, 128], [113, 116], [133, 145], [174, 141], [196, 129], [228, 141], [253, 168]], "#a8d2d3", 4);
-    line([[471, 350], [502, 325], [540, 329], [558, 307], [605, 312], [629, 284], [669, 281], [726, 253]], "#a8d2d3", 5);
-    roads.forEach((road) => line(road, "#d2ddd1", 6));
-    roads.forEach((road) => line(road, "#f9faf4", 4));
-    context.font = "700 12px system-ui";
-    context.fillStyle = "#596f61";
-    context.fillText("KAMONYI", 102, 227);
-    context.fillText("GASABO", 512, 79);
-    context.fillText("KICUKIRO", 461, 298);
+    line([[-30, 120], [34, 105], [64, 128], [113, 116], [133, 145], [174, 141], [196, 129], [228, 141], [253, 168]], "#9bcbea", 4);
+    line([[471, 350], [502, 325], [540, 329], [558, 307], [605, 312], [629, 284], [669, 281], [726, 253]], "#9bcbea", 5);
+    roads.forEach((road) => line(road, "#cbd9e9", 6));
+    roads.forEach((road) => line(road, "#f9fcff", 4));
+    if (width >= 500) {
+      context.font = "700 12px system-ui";
+      context.fillStyle = "#586d87";
+      context.fillText("KAMONYI", 102, 227);
+      context.fillText("GASABO", 512, 79);
+      context.fillText("KICUKIRO", 461, 298);
+    }
 
     const activeDestinations = new Set(deliveries.filter((delivery) => delivery.status === "In flight").map((delivery) => delivery.destination));
     const hub = locations.find((location) => location.kind === "Distribution hub");
     if (hub) locations.filter((location) => activeDestinations.has(location.id)).forEach((location) => drawRoute(hub, location));
 
+    const labelSize = Math.max(12, 10 / scale);
     locations.forEach((location) => {
       const isHub = location === hub;
-      circle(location.x, location.y, isHub ? 9 : 6, isHub ? "#135a42" : "#fff", isHub ? "#fff" : "#448670", 2);
-      context.font = "700 12px system-ui";
+      circle(location.x, location.y, isHub ? 9 : 6, isHub ? "#244b9b" : "#fff", isHub ? "#fff" : "#3d739e", 2);
+      context.font = "700 " + labelSize + "px system-ui";
       const label = location.mapLabel || location.name;
       const labelWidth = context.measureText(label).width + 12;
       context.fillStyle = "#fffffff2";
-      context.fillRect(location.x - labelWidth / 2, location.y + 11, labelWidth, 20);
-      context.fillStyle = "#234638";
+      context.beginPath();
+      context.roundRect(location.x - labelWidth / 2, location.y + 11, labelWidth, labelSize + 8, 4);
+      context.fill();
+      context.fillStyle = "#263d61";
       context.textAlign = "center";
-      context.fillText(label, location.x, location.y + 25);
+      context.fillText(label, location.x, location.y + labelSize + 12);
       context.textAlign = "start";
     });
     context.restore();
@@ -125,14 +136,32 @@ const routeMap = (() => {
   const zoomIn = document.querySelector("#zoom-in");
   const zoomOut = document.querySelector("#zoom-out");
   function setZoom(value) {
-    zoom = value;
-    zoomIn.disabled = zoom >= 2;
-    zoomOut.disabled = zoom <= .75;
-    draw();
+    cancelAnimationFrame(zoomFrame);
+    zoomTarget = value;
+    zoomIn.disabled = zoomTarget >= 2;
+    zoomOut.disabled = zoomTarget <= .75;
+    if (reducedMotion.matches) {
+      zoom = zoomTarget;
+      draw();
+      return;
+    }
+
+    const origin = zoom;
+    const start = performance.now();
+    function animate(now) {
+      const progress = Math.min(Math.max((now - start) / 260, 0), 1);
+      zoom = origin + (zoomTarget - origin) * (1 - (1 - progress) ** 3);
+      draw();
+      if (progress < 1) zoomFrame = requestAnimationFrame(animate);
+    }
+    zoomFrame = requestAnimationFrame(animate);
   }
 
-  zoomIn.addEventListener("click", () => setZoom(Math.min(2, zoom + .25)));
-  zoomOut.addEventListener("click", () => setZoom(Math.max(.75, zoom - .25)));
+  zoomIn.addEventListener("click", () => setZoom(Math.min(2, zoomTarget + .25)));
+  zoomOut.addEventListener("click", () => setZoom(Math.max(.75, zoomTarget - .25)));
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) setZoom(zoomTarget);
+  });
   new ResizeObserver(draw).observe(canvas);
 
   return {

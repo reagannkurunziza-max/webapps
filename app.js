@@ -73,11 +73,13 @@ function saveDeliveries(next, message) {
   announce(message);
 }
 
-function announce(message) {
-  toast.textContent = message;
-  toast.hidden = false;
+function announce(message, tone = "success") {
+  const notice = element("span", "toast-message");
+  notice.dataset.tone = tone;
+  notice.append(icon(tone === "success" ? "check" : "package"), message);
+  toast.replaceChildren(notice);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+  toastTimer = setTimeout(() => { toast.replaceChildren(); }, 4200);
 }
 
 function element(tag, className = "", content = "") {
@@ -109,6 +111,12 @@ function button(text, className, action) {
   return node;
 }
 
+function deliveryButton(id, text, className) {
+  const control = button(text, className, () => openDelivery(id));
+  control.dataset.deliveryId = id;
+  return control;
+}
+
 function availableAircraft() {
   const assigned = new Set(deliveries.filter((delivery) => delivery.status === "In flight").map((delivery) => delivery.aircraft));
   return fleet.filter((aircraft) => aircraft.available && !assigned.has(aircraft.id));
@@ -134,7 +142,7 @@ function renderActivity(active) {
   const activity = deliveries.filter(({ status }) => status === "In flight" || status === "Queued");
   document.querySelector("#active-summary").textContent = active.length + " in flight · " + (activity.length - active.length) + " queued";
   const cards = activity.slice(0, 4).map((delivery) => {
-    const card = button("", "delivery-card", () => openDelivery(delivery.id));
+    const card = deliveryButton(delivery.id, "", "delivery-card");
     const body = element("span");
     const top = element("span", "delivery-card-top");
     top.append(element("strong", "", delivery.id), badge(delivery.status));
@@ -151,6 +159,9 @@ function renderTable(container, records) {
     return;
   }
   const wrapper = element("div", "table-scroll");
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", container.id === "recent-table" ? "Recent deliveries table" : "Deliveries table");
   const table = element("table");
   table.setAttribute("aria-label", container.id === "recent-table" ? "Recent deliveries" : "Deliveries");
   const titleRow = table.createTHead().insertRow();
@@ -162,7 +173,7 @@ function renderTable(container, records) {
   const body = table.createTBody();
   records.forEach((delivery) => {
     const row = body.insertRow();
-    row.insertCell().append(button(delivery.id, "table-button", () => openDelivery(delivery.id)));
+    row.insertCell().append(deliveryButton(delivery.id, delivery.id, "table-button"));
     row.insertCell().textContent = locationNames.get(delivery.destination);
     row.insertCell().textContent = delivery.cargo;
     const priorityCell = row.insertCell();
@@ -219,12 +230,18 @@ function changeDelivery(id, status) {
   if (!valid) return;
   const aircraft = status === "In flight" ? availableAircraft()[0] : null;
   if (status === "In flight" && !aircraft) {
-    announce("No aircraft available. Complete a simulated flight before dispatching.");
+    announce("No aircraft available. Complete a simulated flight before dispatching.", "notice");
     return;
   }
   const updated = { ...record, status, aircraft: aircraft?.id ?? record.aircraft };
+  const trigger = document.querySelector(":focus");
+  const returnTarget = trigger && detailDialog.contains(trigger) ? id : null;
   detailDialog.close();
   saveDeliveries(deliveries.map((delivery) => delivery.id === id ? updated : delivery), id + " updated to " + status.toLowerCase() + ".");
+  if (returnTarget) {
+    const updatedControl = document.querySelector('.view:not([hidden]) [data-delivery-id="' + CSS.escape(returnTarget) + '"]');
+    (updatedControl || (location.hash === "#deliveries" ? search : document.querySelector("#main-content"))).focus();
+  }
 }
 
 function renderDetail(delivery) {
@@ -276,6 +293,10 @@ function showPage() {
   window.scrollTo(0, 0);
 }
 
+document.querySelector(".skip-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.querySelector("#main-content").focus();
+});
 document.querySelectorAll("[data-icon]").forEach((node) => drawIcon(node, node.dataset.icon));
 document.querySelector("#destination-options").replaceChildren(
   new Option("Choose a facility", ""),
