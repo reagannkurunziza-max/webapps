@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Avenir Next", "Segoe UI", sans-serif;
+  color: #20251c;
+  background: #eeeee7;
+  --paper: #f7f7f1;
+  --ink: #171916;
+  --olive: #405332;
+  --muted: #535d4e;
+  --line: #cbd0c2;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+main:focus { outline: 0; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+a, button { touch-action: manipulation; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #819850; outline-offset: 3px; }
+.skip-link { position: absolute; z-index: 4; top: 8px; left: 8px; padding: 10px; background: var(--paper); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+.shell { width: min(1280px, calc(100% - 80px)); margin-inline: auto; }
+.site-header, .site-footer { background: var(--ink); color: #f6f7ed; }
+.header-inner, .footer-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 75px;
+}
+.wordmark { display: inline-flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.brand-mark { width: 29px; height: 29px; border: 1px solid #aebc99; position: relative; }
+.brand-mark::before, .brand-mark::after { content: ""; position: absolute; width: 5px; height: 5px; border: 1px solid #e3edce; border-radius: 50%; }
+.brand-mark::before { bottom: 5px; left: 6px; box-shadow: 6px -6px 0 -2px #e3edce; }
+.brand-mark::after { top: 5px; right: 6px; }
+.brand-mark { background: linear-gradient(136deg, transparent 48%, #aebc99 49% 51%, transparent 52%) center / 15px 15px no-repeat; }
+.site-nav, .actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
+.site-nav > a, .footer-inner > a { text-decoration: none; }
+.nav-overview, .hero-link, .footer-inner p, .footer-inner > a:last-child { font-size: .875rem; }
+.nav-overview:hover, .hero-link:hover, .footer-inner > a:last-child:hover { text-decoration: underline; text-underline-offset: .3em; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-height: 46px;
+  padding: 10px 16px; border: 1px solid transparent; border-radius: 2px;
+  background: var(--olive); color: #fff; font-family: inherit; font-size: .875rem; font-weight: 700;
+  text-decoration: none; cursor: pointer; transition: background-color 140ms ease, color 140ms ease;
+}
+.button:hover { background: #2b4027; }
+.header-action { background: transparent; border-color: #777f70; }
+.header-action:hover { background: #35412f; }
+.button-light { background: #edf0e3; color: var(--ink); }
+.button-light:hover { background: #dce7cc; color: var(--ink); }
+.button-outline { color: var(--ink); border-color: #a4af9c; background: transparent; }
+.button-outline:hover { background: #e3eadd; }
+.hero {
+  color: #f5f6ef;
+  background: linear-gradient(90deg, #131912ee 1%, #172018b8 43%, #17201822 88%),
+    linear-gradient(0deg, #111810ad, transparent 45%),
+    url("kigali-delivery.jpg") center 45% / cover no-repeat, #30392c;
+  border-bottom: 3px solid #afbf96;
+}
+.hero-inner {
+  min-height: clamp(465px, 49vw, 690px); padding-block: 80px; display: flex;
+  flex-direction: column; align-items: start; justify-content: center;
+  animation: enter 440ms cubic-bezier(.2, 0, 0, 1) both;
+}
+.eyebrow { font: 600 .75rem/1.5 var(--mono); letter-spacing: .12em; color: var(--olive); margin-bottom: 17px; }
+.hero .eyebrow { color: #e4eddb; display: flex; align-items: center; gap: 10px; }
+.signal { width: 7px; height: 7px; border-radius: 50%; background: #bfd38d; }
+h1, h2 { letter-spacing: -.055em; line-height: 1; font-weight: 720; }
+.hero h1 { font-size: clamp(52px, 7.5vw, 107px); max-width: 11em; }
+.hero-description { max-width: 31em; margin: 25px 0; line-height: 1.6; color: #e5ebdf; }
+.hero-link { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.workflow { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding-block: 64px 72px; }
+.section-lead h2 { font-size: clamp(40px, 5vw, 71px); }
+.section-lead > p:not(.eyebrow), .steps p, .auth-panel > p:not(.eyebrow), .account-card p { color: var(--muted); line-height: 1.6; }
+.section-lead > p:not(.eyebrow) { max-width: 31em; margin: 18px 0 10px; }
+.text-link { color: #3c4f30; font-size: .875rem; font-weight: 750; text-underline-offset: .3em; }
+.text-link span { display: inline-block; margin-left: 4px; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.9em minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding: 19px 0; }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(step, decimal-leading-zero); font: 650 .875rem/1.8 var(--mono); color: var(--olive); }
+.steps h3 { font-size: 1.125rem; margin-bottom: 4px; }
+.steps p { font-size: .9375rem; }
+.footer-inner { min-height: 100px; }
+.footer-inner p { color: #bcc7b6; }
+.auth-layout { display: grid; grid-template-columns: 1fr minmax(0, 480px); margin-block: 50px; min-height: 520px; border: 1px solid var(--line); background: var(--paper); }
+.auth-image { background: linear-gradient(0deg, #1b241b63, transparent 55%), url("kigali-delivery.jpg") 75% center / cover no-repeat, #30392c; }
+.auth-panel { padding: clamp(24px, 4vw, 52px); align-self: center; }
+.auth-panel h1, .account-heading h1 { font-size: clamp(42px, 5.1vw, 68px); }
+.auth-panel > p:not(.eyebrow) { margin-top: 13px; }
+.auth-panel form { display: grid; gap: 7px; margin-top: 20px; }
+.auth-panel label { font-weight: 700; font-size: .875rem; }
+.auth-panel input:not([type="hidden"]) { min-height: 44px; width: 100%; margin-bottom: 8px; padding: 8px 10px; border: 1px solid #aab4a5; border-radius: 2px; color: var(--ink); background: #fff; font: inherit; }
+.auth-panel small { margin-top: -7px; margin-bottom: 6px; color: var(--muted); }
+.auth-panel .button { justify-self: start; margin-top: 4px; }
+.auth-panel .auth-switch a { font-weight: 700; text-underline-offset: .2em; }
+.auth-panel > .form-error:not(.eyebrow) { background: #f6e7df; color: #742a19; border-left: 3px solid #a44f37; padding: 9px 11px; }
+.account-layout { padding-block: 48px 65px; }
+.account-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 17px; margin-bottom: 26px; }
+.account-card { padding: 23px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 12px; }
+.account-card h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 12px; }
+.account-card dl { margin: 0; }
+.account-card dt { color: var(--muted); font-size: .875rem; margin-bottom: 4px; }
+.account-card dd { margin: 0; overflow-wrap: anywhere; }
+.account-card .text-link { display: inline-block; margin-top: 7px; }
+@keyframes enter { from { opacity: .55; transform: translateY(7px); } }
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 36px); }
+  .site-nav, .header-inner { gap: 12px; }
+  .nav-overview { display: none; }
+  .workflow { grid-template-columns: 1fr; gap: 25px; padding-block: 40px; }
+  .auth-layout { grid-template-columns: 1fr; margin-block: 26px; min-height: 0; }
+  .auth-image { min-height: 140px; background-position: center, 60% 49%; }
+  .footer-inner { min-height: 0; padding-block: 23px; flex-wrap: wrap; gap: 11px 23px; }
+}
+@media (max-width: 490px) {
+  .hero {
+    background-position: center, center, 58% center;
+    background-image: linear-gradient(90deg, #131912df, #17201865), linear-gradient(0deg, #111810bc, transparent 67%), url("kigali-delivery.jpg");
+  }
+  .hero-inner { padding-block: 52px; min-height: 490px; justify-content: end; }
+  .hero h1 { font-size: clamp(43px, 11vw, 56px); }
+  .actions { gap: 14px 17px; }
+  .wordmark { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-inner { animation: none; }
+  .button { transition: none; }
+}

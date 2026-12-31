@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="AirRoute is a drone delivery concept for healthcare and logistics in Rwanda.">
+  <title>{% block title %}AirRoute | Drone delivery for healthcare and logistics{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('asset', name='website.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="{{ url_for('home') }}" aria-label="AirRoute home"><span class="brand-mark" aria-hidden="true"></span>AirRoute</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-overview" href="{{ url_for('home') }}#how-it-works">How it works</a>
+        {% if session.get('account_id') %}
+          <a class="button header-action" href="{{ url_for('portal') }}">My account <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <a class="button header-action" href="{{ url_for('login') }}">Sign in <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="{{ url_for('home') }}">AirRoute</a>
+      <p>Drone delivery concept · Kigali, Rwanda</p>
+      <a href="{{ url_for('demo') }}">Operations demo <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
