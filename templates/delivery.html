@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}New delivery request | AirRoute{% endblock %}
+{% block content %}
+<section class="shell request-layout" aria-labelledby="request-title">
+  <a class="text-link" href="{{ url_for('portal') }}">← Delivery requests</a>
+  <div class="auth-panel">
+    <h1 id="request-title">New request</h1>
+    <p>Describe the delivery you need. Submitting a request does not schedule a flight.</p>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('new_delivery') }}">
+      <input type="hidden" name="csrf_token" value="{{ token }}">
+      <label for="destination">Destination</label>
+      <input id="destination" name="destination" type="text" value="{{ destination }}" maxlength="160" required>
+      <label for="contents">Supplies and quantity</label>
+      <input id="contents" name="contents" type="text" value="{{ contents }}" maxlength="240" required>
+      <button class="button" type="submit">Submit request</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

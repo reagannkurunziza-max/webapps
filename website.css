@@ -46,8 +46,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .header-action:hover { background: #35412f; }
 .button-light { background: #edf0e3; color: var(--ink); }
 .button-light:hover { background: #dce7cc; color: var(--ink); }
-.button-outline { color: var(--ink); border-color: #a4af9c; background: transparent; }
-.button-outline:hover { background: #e3eadd; }
 .hero {
   color: #f5f6ef;
   background: linear-gradient(90deg, #131912ee 1%, #172018b8 43%, #17201822 88%),
@@ -61,15 +59,13 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   animation: enter 440ms cubic-bezier(.2, 0, 0, 1) both;
 }
 .eyebrow { font: 600 .75rem/1.5 var(--mono); letter-spacing: .12em; color: var(--olive); margin-bottom: 17px; }
-.hero .eyebrow { color: #e4eddb; display: flex; align-items: center; gap: 10px; }
-.signal { width: 7px; height: 7px; border-radius: 50%; background: #bfd38d; }
 h1, h2 { letter-spacing: -.055em; line-height: 1; font-weight: 720; }
 .hero h1 { font-size: clamp(52px, 7.5vw, 107px); max-width: 11em; }
 .hero-description { max-width: 31em; margin: 25px 0; line-height: 1.6; color: #e5ebdf; }
 .hero-link { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
 .workflow { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding-block: 64px 72px; }
 .section-lead h2 { font-size: clamp(40px, 5vw, 71px); }
-.section-lead > p:not(.eyebrow), .steps p, .auth-panel > p:not(.eyebrow), .account-card p { color: var(--muted); line-height: 1.6; }
+.section-lead > p:not(.eyebrow), .steps p, .auth-panel > p:not(.eyebrow) { color: var(--muted); line-height: 1.6; }
 .section-lead > p:not(.eyebrow) { max-width: 31em; margin: 18px 0 10px; }
 .text-link { color: #3c4f30; font-size: .875rem; font-weight: 750; text-underline-offset: .3em; }
 .text-link span { display: inline-block; margin-left: 4px; }
@@ -95,12 +91,6 @@ h1, h2 { letter-spacing: -.055em; line-height: 1; font-weight: 720; }
 .auth-panel > .form-error:not(.eyebrow) { background: #f6e7df; color: #742a19; border-left: 3px solid #a44f37; padding: 9px 11px; }
 .account-layout { padding-block: 48px 65px; }
 .account-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 17px; margin-bottom: 26px; }
-.account-card { padding: 23px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 12px; }
-.account-card h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 12px; }
-.account-card dl { margin: 0; }
-.account-card dt { color: var(--muted); font-size: .875rem; margin-bottom: 4px; }
-.account-card dd { margin: 0; overflow-wrap: anywhere; }
-.account-card .text-link { display: inline-block; margin-top: 7px; }
 @keyframes enter { from { opacity: .55; transform: translateY(7px); } }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 36px); }
@@ -124,4 +114,21 @@ h1, h2 { letter-spacing: -.055em; line-height: 1; font-weight: 720; }
 @media (prefers-reduced-motion: reduce) {
   .hero-inner { animation: none; }
   .button { transition: none; }
+}
+.signout { color: inherit; background: none; border: 0; padding: 8px 0; font: inherit; font-size: .875rem; cursor: pointer; }
+.signout:hover { text-decoration: underline; }
+.account-email { color: var(--muted); margin-top: 10px; overflow-wrap: anywhere; }
+.requests { margin: 0; padding: 0; list-style: none; }
+.request-row, .empty-state { border-top: 1px solid var(--line); padding: 17px 0; }
+.request-row { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+.request-row:last-child, .empty-state { border-bottom: 1px solid var(--line); }
+.request-row h2 { font-size: 1.125rem; line-height: 1.35; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.request-row p { margin-top: 5px; color: var(--muted); overflow-wrap: anywhere; }
+.request-meta { display: grid; text-align: right; gap: 4px; font-size: .8125rem; color: var(--muted); white-space: nowrap; }
+.request-meta span { font-weight: 700; color: var(--olive); }
+.empty-state { color: var(--muted); }
+.request-layout { max-width: 660px; margin-block: 40px 60px; }
+.request-layout .auth-panel { padding: 22px 0 0; }
+@media (max-width: 550px) {
+  .header-inner:has(.signout) { flex-wrap: wrap; padding-block: 10px; }
 }
