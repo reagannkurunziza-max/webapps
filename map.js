@@ -62,14 +62,14 @@ const routeMap = (() => {
     context.moveTo(hub.x, hub.y);
     context.quadraticCurveTo(middle, bend, destination.x, destination.y);
     context.lineWidth = 2.5;
-    context.strokeStyle = "#285bcf";
+    context.strokeStyle = "#b8d582";
     context.setLineDash([7, 5]);
     context.stroke();
     context.setLineDash([]);
     const x = (hub.x + 2 * middle + destination.x) / 4;
     const y = (hub.y + 2 * bend + destination.y) / 4;
-    circle(x, y, 9, "#285bcf22", "#285bcf33");
-    circle(x, y, 5, "#285bcf", "#fff", 2);
+    circle(x, y, 9, "#b8d58222", "#b8d58255");
+    circle(x, y, 5, "#b8d582", "#edf3de", 2);
   }
 
   function draw() {
@@ -82,29 +82,29 @@ const routeMap = (() => {
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
     if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     context.setTransform(density, 0, 0, density, 0, 0);
-    context.fillStyle = "#e8f0fa";
+    context.fillStyle = "#242a23";
     context.fillRect(0, 0, width, height);
     context.save();
     const scale = Math.min(width / 630, height / 360) * zoom;
     context.translate((width - 700 * scale) / 2, (height - 360 * scale) / 2);
     context.scale(scale, scale);
 
-    terrain.forEach((area, index) => line(area, "#d1dfec", 1, index % 2 ? "#dfeae7" : "#dde8e6"));
+    terrain.forEach((area, index) => line(area, "#354237", 1, index % 2 ? "#29382d" : "#303d30"));
     for (let ridge = 0; ridge < 21; ridge++) {
       const points = Array.from({ length: 36 }, (_, index) => {
         const x = index * 22 - 35;
         const y = ridge * 19 - 15 + Math.sin(index * .36 + ridge * .42) * 15 + Math.cos(index * .22) * 11;
         return [x, y];
       });
-      line(points, "#ccdae9", .65);
+      line(points, "#3a483b", .65);
     }
-    line([[-30, 120], [34, 105], [64, 128], [113, 116], [133, 145], [174, 141], [196, 129], [228, 141], [253, 168]], "#9bcbea", 4);
-    line([[471, 350], [502, 325], [540, 329], [558, 307], [605, 312], [629, 284], [669, 281], [726, 253]], "#9bcbea", 5);
-    roads.forEach((road) => line(road, "#cbd9e9", 6));
-    roads.forEach((road) => line(road, "#f9fcff", 4));
+    line([[-30, 120], [34, 105], [64, 128], [113, 116], [133, 145], [174, 141], [196, 129], [228, 141], [253, 168]], "#547d79", 4);
+    line([[471, 350], [502, 325], [540, 329], [558, 307], [605, 312], [629, 284], [669, 281], [726, 253]], "#547d79", 5);
+    roads.forEach((road) => line(road, "#313f34", 6));
+    roads.forEach((road) => line(road, "#647164", 4));
     if (width >= 500) {
       context.font = "700 12px system-ui";
-      context.fillStyle = "#586d87";
+      context.fillStyle = "#a8b6a4";
       context.fillText("KAMONYI", 102, 227);
       context.fillText("GASABO", 512, 79);
       context.fillText("KICUKIRO", 461, 298);
@@ -117,15 +117,15 @@ const routeMap = (() => {
     const labelSize = Math.max(12, 10 / scale);
     locations.forEach((location) => {
       const isHub = location === hub;
-      circle(location.x, location.y, isHub ? 9 : 6, isHub ? "#244b9b" : "#fff", isHub ? "#fff" : "#3d739e", 2);
+      circle(location.x, location.y, isHub ? 9 : 6, isHub ? "#ddecbe" : "#242a23", isHub ? "#edf3de" : "#9eb48a", 2);
       context.font = "700 " + labelSize + "px system-ui";
       const label = location.mapLabel || location.name;
       const labelWidth = context.measureText(label).width + 12;
-      context.fillStyle = "#fffffff2";
+      context.fillStyle = "#202821f2";
       context.beginPath();
       context.roundRect(location.x - labelWidth / 2, location.y + 11, labelWidth, labelSize + 8, 4);
       context.fill();
-      context.fillStyle = "#263d61";
+      context.fillStyle = "#e8eddf";
       context.textAlign = "center";
       context.fillText(label, location.x, location.y + labelSize + 12);
       context.textAlign = "start";
